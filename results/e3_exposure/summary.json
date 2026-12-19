@@ -1,0 +1,17 @@
+{
+  "experiment": "E3",
+  "question": "AI-word change, high vs low exposure",
+  "primary": {
+    "n_high": 10,
+    "n_low": 9,
+    "ratio_high": 1.1737736144011914,
+    "ratio_low": 2.0313293131785315,
+    "diff_d": -0.5484665427178945,
+    "ratio_of_ratios_high_vs_low": 0.5778352169617067,
+    "ci": [
+      0.34217817092586955,
+      0.9554431961364089
+    ],
+    "p": 0.05719976617809435
+  }
+}

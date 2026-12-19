@@ -1,0 +1,116 @@
+\documentclass{article}
+
+% Submission: default (double-blind). Camera-ready: [main, final]. arXiv: [preprint].
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\title{Title}
+
+\author{%
+  Author Name \\
+  Affiliation \\
+  \texttt{email@domain.edu} \\
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+\section{Related Work}
+
+\section{Data}
+\label{sec:data}
+\providecommand{\tbd}{\textcolor{red}{TBD}}
+
+We study unscripted, conversational English speech from two independently curated corpora, referred to as Corpus~A and Corpus~B (Table~\ref{tab:corpora}). Both contain long-running shows that were active before and after the public release of ChatGPT (November 2022). This lets us compare the same speakers across periods instead of comparing different populations. Show, creator and host identities are withheld throughout. Each show is referred to only by its corpus, its exposure group and its genre.
+
+\paragraph{Corpus A: full podcast episodes.}
+Corpus~A contains 20 audio podcasts. The ten \emph{high-exposure} shows (technology and science) are drawn from the podcast list of prior work on AI-associated words in spoken English~\cite{anderson2025model}. The ten \emph{low-exposure} shows (sports, comedy and food) were found through an open podcast index. They are long-running conversational shows whose topics have little overlap with AI. Episodes were listed from each show's RSS feed together with the index's episode archive, since many feeds drop older episodes. Reruns, ``best of'' compilations, trailers and bonus episodes were excluded. We then drew ten episodes at random (fixed seed) per show from each of two windows: \emph{pre} (2020--2021) and \emph{post} (2024--2025). The years 2022--2023 are skipped as a transition period. Every episode was transcribed in full with one fixed model (faster-whisper \texttt{large-v3}, voice-activity filtering, beam size~5). Many hosts join an advertisement to the start of the audio file, and the join often contains an undecodable frame at which standard decoding stops. One 86-minute episode was transcribed as a 30-second ad this way. We therefore decode frame by frame and skip undecodable frames. A transcript with fewer than 0.6 times its show's median words per megabyte of audio was transcribed again and the longer version kept. Of 17 flagged episodes, 12 had been truncated and were recovered in full.\footnote{\label{fn:a-pre}One low-exposure show has no episodes from 2020--2021 in either its feed or the index archive. It contributes post-window episodes only, so Corpus~A is unbalanced, and that show is uninformative for within-show pre/post contrasts.}\footnote{Podcast hosts insert advertisements dynamically when an episode is downloaded, not when it is recorded. Pre-window episodes therefore carry ad reads written at collection time, after the release of ChatGPT. This would bias the pre-window toward post-release language. The cleaning steps below remove ad reads and cross-episode boilerplate, but anything they miss works against our hypothesis only by diluting the contrast, never by creating it.}\footnote{Standard Whisper decoding normalizes speech: it drops many fillers and false starts and may regularize rare words. Rates of lexical items are affected less than disfluency measures, but Corpus~A transcripts are not verbatim.}
+
+\paragraph{Corpus B: fixed windows from video creators.}
+Corpus~B was curated separately to answer a complementary question: \emph{when} any shift occurs, rather than only whether it occurs. It contains 20 English-language creators on YouTube, covering a wider range of genres and formats (interview podcasts, live talk shows, livestream recordings). It samples up to two uploads per calendar quarter from 2019\,Q1 to 2026\,Q3 (31 quarters). When an upload failed to download, a pre-drawn backup from the same quarter took its place. Only a fixed 10-minute window (minutes 5--15) of each upload was transcribed. This skips cold opens and intros, and lets far more time points be sampled for the same compute. Transcription used a verbatim model (CrisperWhisper) that keeps fillers and false starts, so that spontaneity can be measured. By topic, three creators are high-exposure and eleven are low-exposure. The remaining six (politics, business and self-improvement) fit neither group cleanly. They are labelled \emph{unassigned} and excluded from exposure contrasts.\footnote{With only three high-exposure creators, Corpus~B alone has little power for the exposure (difference-in-differences) analysis. Its main role is the within-creator time series.}\footnote{Formats in Corpus~B are more heterogeneous than in Corpus~A. Livestream and gameplay-commentary recordings may be less conversational, and a fixed window can still fall on sponsor reads or segments with a scripted feel. AI-themed uploads are flagged from titles only, since descriptions were not collected, so the flag is less sensitive than in Corpus~A.}\footnote{Uploads deleted or made private after collection cannot be re-sampled. The sample may therefore under-represent content that creators later removed.}
+
+\paragraph{Why two corpora.}
+The two corpora trade depth for breadth. Corpus~A follows the pre/post design of prior work and adds a matched low-exposure group. Its full episodes give many words per show and window, which rare target words require. Corpus~B gives dense quarterly coverage, which supports event-study and placebo tests around the release date, and verbatim transcripts. However, each of its observations is short. Their curation therefore differs in sampling unit (full episode vs.\ 10-minute window), transcription model, treatment of disfluencies and selection of shows. Absolute rates are not comparable across corpora. All contrasts are within show. When the corpora are pooled, models include a corpus term.\footnote{Two shows appear in both corpora. They are kept as separate series, labelled by corpus. A Corpus~B window cut from an episode also sampled in Corpus~A is treated as a duplicate, and only the full Corpus~A episode is kept.}
+
+\paragraph{Cleaning.}
+Both corpora go through the same sentence-level cleaning steps, in order:
+(i)~collapse ASR repetition loops (a 1--6 word phrase repeated five or more times) and drop sentences identical to the one before;
+(ii)~remove duplicate episodes, i.e.\ pairs sharing at least 30\% of their rare 8-word sequences; the later upload or the Corpus~B copy is dropped;
+(iii)~cut ad reads, i.e.\ blocks of sentences around sponsor cues such as promo codes and ``brought to you by'';
+(iv)~remove boilerplate, i.e.\ sentences whose 8-word sequences mostly also occur in another episode (intros, outros, inserted ads, housekeeping);
+(v)~drop sentences that are not in English; and
+(vi)~drop episodes left with fewer than 500 words.
+Transcripts keep all speakers. Hosts are not separated from guests by diarization.\footnote{Guests change from episode to episode, so part of any change in an episode's rates may reflect who was invited rather than change in the hosts' own speech. Restricting to host speech requires diarization, which is not available for the full sample.}
+Features are computed on the cleaned text as rates per 10{,}000 words. They are AI-associated target words and their baseline synonyms, matched by lemma and part of speech using the lists of~\cite{anderson2025model}, plus five discourse-template patterns.\footnote{The target list was derived from AI-generated \emph{written} text. Some items (e.g.\ ``delve'') are rare in speech, so per-word estimates in short Corpus~B windows are noisy.}
+
+\begin{table}[t]
+  \centering
+  \caption{The two corpora. The top block describes the curation design. The bottom block gives corpus statistics after cleaning. Words are alphabetic tokens. Removal percentages are relative to the raw transcripts.}
+  \label{tab:corpora}
+  \small
+  \begin{tabular}{@{}p{0.30\linewidth}p{0.31\linewidth}p{0.31\linewidth}@{}}
+    \toprule
+     & \textbf{Corpus A} & \textbf{Corpus B} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{Curation}} \\
+    Source & Podcast RSS feeds + open index & YouTube uploads \\
+    Shows (high / low / unassigned) & 10 / 10 / 0 & 3 / 11 / 6 \\
+    Genres & tech/science; sports, comedy, food & tech/science; comedy, sports, gaming, lifestyle; politics, business, self-improvement \\
+    Time coverage & 2020--21 (pre), 2024--25 (post) & 2019\,Q1--2026\,Q3, quarterly \\
+    Sampling & 10 random episodes per show per window & Up to 2 uploads per quarter \\
+    Audio span & Full episode & Minutes 5--15 \\
+    ASR & faster-whisper \texttt{large-v3} & CrisperWhisper (verbatim) \\
+    \midrule
+    \multicolumn{3}{@{}l}{\emph{After cleaning}} \\
+    Episodes (pre / post / other years) & 190 / 199 / -- & 149 / 170 / 312 \\
+    Episodes, total & 389 & 631 \\
+    Words & 5{,}463{,}422 & 1{,}201{,}664 \\
+    Mean words per episode & 14{,}045 & 1{,}904 \\
+    AI-themed episodes & 81 (20.8\%) & 16 (2.5\%) \\
+    Duplicate / short episodes removed & 1 / 0 & 3 / 0 \\
+    Words removed: loops / ads / boilerplate / non-English (\%) & 0.10 / 0.99 / 2.92 / 0 & 0.17 / 0.63 / 0.14 / 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Method}
+
+\section{Experimental Setup}
+
+\section{Results}
+
+\section{Discussion}
+
+\section{Limitations}
+
+\section{Conclusion}
+
+\begin{ack}
+\end{ack}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Technical Appendices}
+
+\newpage
+\input{checklist.tex}
+
+\end{document}

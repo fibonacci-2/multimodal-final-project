@@ -1,0 +1,39 @@
+{
+  "experiment": "E1",
+  "question": "AI words vs synonyms, post vs pre",
+  "primary": {
+    "n_units": 19,
+    "mean_d": 0.420023811391038,
+    "ratio": 1.5219977960718456,
+    "ci_ratio": [
+      1.1642393228852905,
+      2.0228986883126114
+    ],
+    "p": 0.00870513916015625,
+    "n_positive": 14,
+    "poisson_check": {
+      "ratio": 1.223650888735144,
+      "ci_ratio": [
+        1.0280450011935622,
+        1.5764822913170027
+      ]
+    }
+  },
+  "descriptive": {
+    "pre": {
+      "episodes": 190,
+      "words": 2444344,
+      "targets_per10k": 1.673250573569023,
+      "synonyms_per10k": 24.14144653943962,
+      "ai_sentences_per10k": 5.1901204250895265
+    },
+    "post": {
+      "episodes": 199,
+      "words": 2849352,
+      "targets_per10k": 1.9583400015161343,
+      "synonyms_per10k": 22.59110141533935,
+      "ai_sentences_per10k": 6.295039753142087
+    }
+  },
+  "mde_80pct_power": 1.75
+}

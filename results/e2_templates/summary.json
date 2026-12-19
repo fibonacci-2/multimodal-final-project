@@ -1,0 +1,27 @@
+{
+  "experiment": "E2",
+  "question": "discourse templates vs synonyms, post vs pre",
+  "templates": [
+    "tpl_not_x_its_y",
+    "tpl_heres_the_thing"
+  ],
+  "primary": {
+    "n_units": 19,
+    "mean_d": 0.11455345787057016,
+    "ratio": 1.121372585652238,
+    "ci_ratio": [
+      0.9049134745100741,
+      1.408961821498287
+    ],
+    "p": 0.3374061584472656,
+    "n_positive": 10,
+    "poisson_check": {
+      "ratio": 1.0034123903305665,
+      "ci_ratio": [
+        0.8727106918007678,
+        1.1963744112790418
+      ]
+    }
+  },
+  "mde_80pct_power": 1.5
+}
